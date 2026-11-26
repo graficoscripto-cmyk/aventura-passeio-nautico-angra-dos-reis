@@ -84,7 +84,8 @@ section{position:relative}
 
 /* assinatura: as ondas da logo */
 .logowave{position:relative;height:70px;margin-top:-52px;z-index:3;overflow:hidden;pointer-events:none}
-.logowave svg{position:absolute;bottom:0;left:0;width:200%;height:70px}
+.logowave svg{position:absolute;bottom:0;left:0;width:200%;max-width:none;height:70px;animation:mare 13s linear infinite}
+@keyframes mare{to{transform:translateX(-50%)}}
 
 #confie .steps{display:grid;gap:14px}
 .proof{display:flex;gap:16px;background:#fff;border-radius:var(--r);padding:20px;box-shadow:0 20px 44px -28px rgba(29,43,140,.55)}
@@ -361,7 +362,6 @@ function start(){
  if(reduce){gsap.set('.rev',{opacity:1,y:0});return}
  gsap.from('.hero-txt .badge,.hero-txt h1,.hero-txt .kick,.hero-txt .lead,.hero-txt .cta',{y:36,opacity:0,duration:.8,stagger:.09,ease:'power3.out'});
  gsap.fromTo('.hero-img img',{scale:1},{scale:1.1,duration:14,ease:'sine.inOut',yoyo:true,repeat:-1});
- gsap.to('.logowave svg',{xPercent:-50,duration:13,ease:'none',repeat:-1});
  gsap.to('.sky .wv path',{x:60,duration:3.4,ease:'none',repeat:-1});
  const o={p:0};gsap.to(o,{p:1,ease:'none',scrollTrigger:{trigger:'#sky',start:'top 85%',end:'bottom 25%',scrub:.5},onUpdate:()=>dayAt(o.p)});
  $$('.rev').forEach(el=>gsap.to(el,{opacity:1,y:el.matches('#festas .ph:nth-child(even)')?22:0,duration:.75,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 93%',once:true}}));
